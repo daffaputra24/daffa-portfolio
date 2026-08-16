@@ -20,9 +20,15 @@ const postQuery = `*[_type == "post" && slug.current == $slug][0] {
   content
 }`;
 
+export const revalidate = 60;
+
 async function getPost(slug: string): Promise<Post | null> {
   try {
-    const post = await client.fetch<Post | null>(postQuery, { slug });
+    const post = await client.fetch<Post | null>(
+      postQuery,
+      { slug },
+      { next: { revalidate: 60, tags: ["posts"] } }
+    );
     return post || mockPosts.find((p) => p.slug.current === slug) || null;
   } catch {
     return mockPosts.find((p) => p.slug.current === slug) || null;
@@ -101,6 +107,28 @@ const portableTextComponents = {
     strong: ({ children }: { children?: React.ReactNode }) => (
       <strong className="font-semibold text-foreground">{children}</strong>
     ),
+  },
+  types: {
+    image: ({ value }: { value?: { asset?: { _ref: string }; alt?: string; caption?: string } }) => {
+      if (!value?.asset?._ref) return null;
+      return (
+        <figure className="mt-6">
+          <div className="relative aspect-video overflow-hidden rounded-2xl">
+            <Image
+              src={urlFor(value).width(1200).height(675).url()}
+              alt={value.alt || ""}
+              fill
+              className="object-cover"
+            />
+          </div>
+          {value.caption && (
+            <figcaption className="mt-2 text-center text-sm text-muted-foreground">
+              {value.caption}
+            </figcaption>
+          )}
+        </figure>
+      );
+    },
   },
 };
 

@@ -16,9 +16,15 @@ const postsQuery = `*[_type == "post"] | order(publishedAt desc) {
   tags
 }`;
 
+export const revalidate = 60;
+
 async function getPosts(): Promise<Post[]> {
   try {
-    const posts = await client.fetch<Post[]>(postsQuery);
+    const posts = await client.fetch<Post[]>(
+      postsQuery,
+      {},
+      { next: { revalidate: 60, tags: ["posts"] } }
+    );
     return posts.length > 0 ? posts : mockPosts;
   } catch {
     return mockPosts;
