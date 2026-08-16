@@ -841,4 +841,5 @@ export const navLinks = [
   { label: "Skills", href: "#skills" },
   { label: "Education", href: "#education" },
   { label: "About", href: "#about" },
+  { label: "Blog", href: "/blog" },
 ];
