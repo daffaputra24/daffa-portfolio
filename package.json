@@ -7,7 +7,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "seed:blog": "node --env-file=.env.local scripts/seed-blog.mjs"
+    "seed:blog": "node --env-file=.env.local scripts/seed-blog.mjs",
+    "seed:blog:50": "node --env-file=.env.local scripts/seed-50-blog.mjs",
+    "seed:blog:50:images": "node --env-file=.env.local scripts/seed-50-blog-images.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.7.0",
