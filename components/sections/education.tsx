@@ -36,9 +36,6 @@ export function Education() {
                   <p className="mt-1 text-base text-muted-foreground">
                     {education.period}
                   </p>
-                  <div className="mt-6 inline-flex rounded-full bg-white px-5 py-2 text-base font-bold text-foreground shadow-sm">
-                    GPA {education.gpa}
-                  </div>
                 </div>
               </div>
             </div>

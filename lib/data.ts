@@ -77,6 +77,7 @@ export const experiences = [
     category: "Fintech / Prop Trading",
     location: "Remote",
     period: "Oct 2025 – Jun 2026",
+    logo: "/assets/logos/ibmc-logo.webp",
     highlights: [
       "Designed high-converting landing pages for fintech and proprietary trading firms, focusing on user trust, clarity, and conversion optimization.",
       "Created and maintained scalable design systems including typography, color systems, UI components, and layout standards.",
@@ -91,6 +92,7 @@ export const experiences = [
     category: "Agency / Enterprise",
     location: "Remote",
     period: "Oct 2025 – Mar 2026",
+    logo: "/assets/logos/nusacrew-logo.jpeg",
     highlights: [
       "Designed UI and conducted UX research for web dashboard and mobile app projects at Priority Hire, a platform connecting elderly individuals and people with disabilities with healthcare workers in Australia.",
       "Collaborated on the design of a landing page and e-commerce platform for Maison Levoir, a Dubai-based high-end fashion brand.",
@@ -104,6 +106,7 @@ export const experiences = [
     category: "Agency / Enterprise",
     location: "Remote",
     period: "May 2024 – Aug 2025",
+    logo: "/assets/logos/vertis-logo.webp",
     highlights: [
       "Delivered UI/UX solutions for enterprise-level clients including Marina Bay Sands, NTUC MyFirstSkool, and Great Eastern Life Singapore.",
       "Conducted design research and transformed complex requirements into intuitive, user-friendly interfaces.",
@@ -118,6 +121,7 @@ export const experiences = [
     category: "SaaS / Mobile Apps",
     location: "On-Site",
     period: "Jan 2020 – Jun 2022",
+    logo: "/assets/logos/coolva-logo.svg",
     highlights: [
       "Designed end-to-end UI/UX for multiple SaaS and mobile products covering job platforms, ride-hailing, and election systems.",
       "Improved usability and engagement by simplifying multi-step flows and refining information hierarchy.",
@@ -131,6 +135,7 @@ export const experiences = [
     category: "IT Consulting / SaaS",
     location: "Hybrid",
     period: "Aug 2022 – Nov 2022",
+    logo: "/assets/logos/winosa-logo.png",
     highlights: [
       "Redesigned xdemia.com, an education-focused social media platform, improving usability and interface clarity.",
       "Identified user experience issues and delivered structured UX reports.",
@@ -144,6 +149,7 @@ export const experiences = [
     category: "F&B / Consumer Brand",
     location: "On-Site",
     period: "Jul 2023 – Mar 2024",
+    logo: "/assets/logos/els-coffee-logo.jpg",
     highlights: [
       "Designed store-ready visual systems for multi-outlet coffee shops, including logo refinement, packaging artwork, menus, and POS materials.",
       "Created campaign-based visual assets for new menu launches and seasonal promotions.",
@@ -157,6 +163,7 @@ export const experiences = [
     category: "F&B / Consumer Brand",
     location: "On-Site",
     period: "Dec 2022 – Jun 2023",
+    logo: "/assets/logos/nasibakarlg-logo.jpg",
     highlights: [
       "Developed visually engaging content by researching color compositions, layouts, and compelling CTAs.",
       "Designed and executed social media strategy across 2 Instagram accounts.",
