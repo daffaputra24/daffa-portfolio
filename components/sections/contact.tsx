@@ -23,7 +23,7 @@ export function Contact() {
             href={`mailto:${personal.email}`}
             className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-background px-8 py-4 text-base font-semibold text-foreground transition-colors hover:bg-accent-blue hover:text-accent-blue-foreground sm:w-auto"
           >
-            <Mail className="size-5" />
+            <Mail className="size-6 shrink-0 sm:size-5" />
             {personal.email}
           </Link>
         </ScrollReveal>

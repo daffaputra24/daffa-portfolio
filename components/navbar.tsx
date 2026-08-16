@@ -32,7 +32,7 @@ export function Navbar() {
           )}
         >
           <Link
-            href="#"
+            href="/"
             className="text-sm font-bold tracking-tight text-foreground hover:text-accent-blue transition-colors uppercase"
           >
             Daffa Putra

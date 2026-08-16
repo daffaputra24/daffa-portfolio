@@ -12,7 +12,7 @@ export function Hero() {
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-          className="section-card tint-blue flex flex-col items-center text-center"
+          className="section-card tint-blue flex flex-col items-center overflow-hidden text-center"
         >
           <span className="inline-flex items-center gap-2 rounded-full bg-white/80 px-4 py-1.5 text-sm font-medium text-foreground shadow-sm">
             Hi I&apos;m Daffa <span className="text-base">👋</span>
@@ -27,7 +27,7 @@ export function Hero() {
             interfaces for fintech, SaaS, education, and consumer brands.
           </p>
 
-          <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
+          <div className="mt-10 -mx-8 flex w-[calc(100%+4rem)] flex-wrap items-center justify-center gap-3 px-4 sm:mx-0 sm:w-full sm:px-0">
             <Link href="#work" className="btn-pill">
               My work
             </Link>

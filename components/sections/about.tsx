@@ -12,7 +12,7 @@ export function About() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <ScrollReveal>
           <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
-            <div className="flex flex-col items-start">
+            <div className="flex min-w-0 flex-col items-start">
               <span className="text-sm font-semibold uppercase tracking-widest text-accent-blue">
                 About Me
               </span>
@@ -26,15 +26,30 @@ export function About() {
                 {profile.body}
               </p>
 
-              <div className="mt-8 flex flex-wrap gap-2">
-                {capabilities.map((cap) => (
-                  <span
-                    key={cap}
-                    className="rounded-full bg-accent-blue/10 px-4 py-2 text-sm font-medium text-accent-blue"
-                  >
-                    {cap}
-                  </span>
-                ))}
+              <div className="mt-8 w-full overflow-hidden sm:overflow-visible">
+                {/* Mobile: horizontal marquee */}
+                <div className="animate-marquee flex w-max gap-2 hover:[animation-play-state:paused] sm:hidden">
+                  {[...capabilities, ...capabilities].map((cap, i) => (
+                    <span
+                      key={`mobile-${cap}-${i}`}
+                      className="whitespace-nowrap rounded-full bg-accent-blue/10 px-4 py-2 text-sm font-medium text-accent-blue"
+                    >
+                      {cap}
+                    </span>
+                  ))}
+                </div>
+
+                {/* Desktop: wrap as before */}
+                <div className="hidden flex-wrap gap-2 sm:flex">
+                  {capabilities.map((cap) => (
+                    <span
+                      key={`desktop-${cap}`}
+                      className="rounded-full bg-accent-blue/10 px-4 py-2 text-sm font-medium text-accent-blue"
+                    >
+                      {cap}
+                    </span>
+                  ))}
+                </div>
               </div>
 
               <div className="mt-10 flex flex-wrap gap-3">

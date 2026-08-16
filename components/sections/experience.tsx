@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Image from "next/image";
-import { MapPin, Calendar, Building2 } from "lucide-react";
+import { MapPin, Calendar, Building2, ChevronDown } from "lucide-react";
 import { experiences } from "@/lib/data";
 import {
   ScrollReveal,
@@ -11,7 +11,7 @@ import {
 } from "@/components/scroll-reveal";
 import { cn } from "@/lib/utils";
 
-const tints = ["tint-blue", "tint-slate", "tint-indigo", "tint-mint"] as const;
+const tints = ["tint-blue", "tint-slate"] as const;
 
 function LogoBadge({
   title,
@@ -43,6 +43,116 @@ function LogoBadge({
   );
 }
 
+function ExperienceCard({
+  exp,
+  index,
+}: {
+  exp: (typeof experiences)[number];
+  index: number;
+}) {
+  const [open, setOpen] = React.useState(false);
+  const tint = tints[index % tints.length];
+
+  const pills = (
+    <div className="mt-4 flex flex-wrap gap-2">
+      <span className="inline-flex items-center gap-1 rounded-full bg-white/70 px-3 py-1 text-xs font-medium text-muted-foreground shadow-sm">
+        <Calendar className="size-3" />
+        {exp.period}
+      </span>
+      <span className="inline-flex items-center gap-1 rounded-full bg-white/70 px-3 py-1 text-xs font-medium text-muted-foreground shadow-sm">
+        <Building2 className="size-3" />
+        {exp.category}
+      </span>
+      <span className="inline-flex items-center gap-1 rounded-full bg-white/70 px-3 py-1 text-xs font-medium text-muted-foreground shadow-sm">
+        <MapPin className="size-3" />
+        {exp.location}
+      </span>
+    </div>
+  );
+
+  const highlights = (
+    <ul className="space-y-2.5">
+      {exp.highlights.map((highlight, i) => (
+        <li
+          key={i}
+          className="flex gap-3 text-sm leading-relaxed text-muted-foreground"
+        >
+          <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-accent-blue" />
+          {highlight}
+        </li>
+      ))}
+    </ul>
+  );
+
+  return (
+    <div
+      className={cn(
+        "section-card rounded-[2rem] p-6 transition-all hover:shadow-sm sm:p-8",
+        tint
+      )}
+    >
+      {/* Mobile: collapsible dropdown */}
+      <div className="sm:hidden">
+        <button
+          type="button"
+          onClick={() => setOpen((v) => !v)}
+          className="flex w-full items-start gap-4 text-left"
+          aria-expanded={open}
+        >
+          <LogoBadge title={exp.company} logo={exp.logo ?? null} />
+          <div className="min-w-0 flex-1">
+            <h3 className="text-lg font-bold leading-tight text-foreground">
+              {exp.company}
+            </h3>
+            <p className="mt-1 text-sm font-medium text-accent-blue">
+              {exp.role}
+            </p>
+          </div>
+          <ChevronDown
+            className={cn(
+              "size-5 shrink-0 text-muted-foreground transition-transform duration-300",
+              open && "rotate-180"
+            )}
+          />
+        </button>
+
+        <div
+          className={cn(
+            "grid transition-all duration-300 ease-in-out",
+            open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+          )}
+        >
+          <div className="overflow-hidden">
+            {pills}
+            <div className="mt-6">{highlights}</div>
+          </div>
+        </div>
+      </div>
+
+      {/* Desktop: static two-column layout */}
+      <div className="hidden sm:block">
+        <div className="flex flex-col gap-6 lg:flex-row lg:items-start">
+          <div className="lg:w-5/12">
+            <div className="flex items-start gap-4">
+              <LogoBadge title={exp.company} logo={exp.logo ?? null} />
+              <div className="min-w-0 flex-1">
+                <h3 className="text-xl font-bold leading-tight text-foreground">
+                  {exp.company}
+                </h3>
+                <p className="mt-1 text-base font-medium text-accent-blue">
+                  {exp.role}
+                </p>
+              </div>
+            </div>
+            {pills}
+          </div>
+          <div className="lg:w-7/12">{highlights}</div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function Experience() {
   return (
     <section id="experience" className="relative py-16 sm:py-20 bg-muted/20">
@@ -60,65 +170,10 @@ export function Experience() {
           </p>
         </ScrollReveal>
 
-        <StaggerContainer
-          className="mt-12 grid gap-5"
-          staggerDelay={0.08}
-        >
+        <StaggerContainer className="mt-12 grid gap-5" staggerDelay={0.08}>
           {experiences.map((exp, index) => (
             <StaggerItem key={exp.id}>
-              <div
-                className={cn(
-                  "section-card rounded-[2rem] p-6 transition-all hover:shadow-sm sm:p-8",
-                  tints[index % tints.length]
-                )}
-              >
-                <div className="flex flex-col gap-6 lg:flex-row lg:items-start">
-                  {/* Identity */}
-                  <div className="lg:w-5/12">
-                    <div className="flex items-start gap-4">
-                      <LogoBadge title={exp.company} logo={exp.logo ?? null} />
-                      <div className="min-w-0 flex-1">
-                        <h3 className="text-lg font-bold leading-tight text-foreground sm:text-xl">
-                          {exp.company}
-                        </h3>
-                        <p className="mt-1 text-sm font-medium text-accent-blue sm:text-base">
-                          {exp.role}
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="mt-4 flex flex-wrap gap-2">
-                      <span className="inline-flex items-center gap-1 rounded-full bg-white/70 px-3 py-1 text-xs font-medium text-muted-foreground shadow-sm">
-                        <Calendar className="size-3" />
-                        {exp.period}
-                      </span>
-                      <span className="inline-flex items-center gap-1 rounded-full bg-white/70 px-3 py-1 text-xs font-medium text-muted-foreground shadow-sm">
-                        <Building2 className="size-3" />
-                        {exp.category}
-                      </span>
-                      <span className="inline-flex items-center gap-1 rounded-full bg-white/70 px-3 py-1 text-xs font-medium text-muted-foreground shadow-sm">
-                        <MapPin className="size-3" />
-                        {exp.location}
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Highlights */}
-                  <div className="lg:w-7/12">
-                    <ul className="space-y-2.5">
-                      {exp.highlights.map((highlight, i) => (
-                        <li
-                          key={i}
-                          className="flex gap-3 text-sm leading-relaxed text-muted-foreground"
-                        >
-                          <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-accent-blue" />
-                          {highlight}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-              </div>
+              <ExperienceCard exp={exp} index={index} />
             </StaggerItem>
           ))}
         </StaggerContainer>

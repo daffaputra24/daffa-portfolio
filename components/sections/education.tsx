@@ -1,12 +1,79 @@
 "use client";
 
 import { education, achievements } from "@/lib/data";
-import { ScrollReveal, StaggerContainer, StaggerItem } from "@/components/scroll-reveal";
-import { GraduationCap, Award, BookOpen, Trophy } from "lucide-react";
+import { ScrollReveal } from "@/components/scroll-reveal";
+import { GraduationCap, Award, BookOpen, Trophy, ChevronDown } from "lucide-react";
+import { cn } from "@/lib/utils";
+import * as React from "react";
 
 const ACHIEVEMENT_ICONS = [Trophy, Award, BookOpen, Award, Trophy, BookOpen, Trophy];
 
+function AchievementList({ className }: { className?: string }) {
+  return (
+    <div className={cn("grid gap-4", className)}>
+      <div className="grid gap-4 sm:grid-cols-3">
+        {achievements.slice(0, 3).map((achievement, index) => {
+          const Icon = ACHIEVEMENT_ICONS[index % ACHIEVEMENT_ICONS.length];
+          return (
+            <div
+              key={achievement}
+              className="section-card tint-slate flex items-center gap-4 p-4 sm:p-5"
+            >
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white shadow-sm">
+                <Icon className="size-4 text-accent-blue" />
+              </div>
+              <p className="text-sm leading-relaxed text-foreground sm:text-base">
+                {achievement}
+              </p>
+            </div>
+          );
+        })}
+      </div>
+
+      <div className="grid gap-4 sm:grid-cols-2">
+        {achievements.slice(3, 5).map((achievement, index) => {
+          const Icon = ACHIEVEMENT_ICONS[(index + 3) % ACHIEVEMENT_ICONS.length];
+          return (
+            <div
+              key={achievement}
+              className="section-card tint-slate flex items-center gap-4 p-4 sm:p-5"
+            >
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white shadow-sm">
+                <Icon className="size-4 text-accent-blue" />
+              </div>
+              <p className="text-sm leading-relaxed text-foreground sm:text-base">
+                {achievement}
+              </p>
+            </div>
+          );
+        })}
+      </div>
+
+      <div className="grid gap-4 sm:grid-cols-2">
+        {achievements.slice(5, 7).map((achievement, index) => {
+          const Icon = ACHIEVEMENT_ICONS[(index + 5) % ACHIEVEMENT_ICONS.length];
+          return (
+            <div
+              key={achievement}
+              className="section-card tint-slate flex items-center gap-4 p-4 sm:p-5"
+            >
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white shadow-sm">
+                <Icon className="size-4 text-accent-blue" />
+              </div>
+              <p className="text-sm leading-relaxed text-foreground sm:text-base">
+                {achievement}
+              </p>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
 export function Education() {
+  const [achievementsOpen, setAchievementsOpen] = React.useState(false);
+
   return (
     <section id="education" className="relative py-16 sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -54,62 +121,43 @@ export function Education() {
           </ScrollReveal>
         </div>
 
-        <div className="mt-8 grid gap-4">
-          <div className="grid gap-4 sm:grid-cols-3">
-            {achievements.slice(0, 3).map((achievement, index) => {
-              const Icon = ACHIEVEMENT_ICONS[index % ACHIEVEMENT_ICONS.length];
-              return (
-                <div
-                  key={achievement}
-                  className="section-card tint-slate flex items-center gap-4 p-4 sm:p-5"
-                >
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white shadow-sm">
-                    <Icon className="size-4 text-accent-blue" />
-                  </div>
-                  <p className="text-sm leading-relaxed text-foreground sm:text-base">
-                    {achievement}
-                  </p>
-                </div>
-              );
-            })}
-          </div>
+        {/* Desktop achievements */}
+        <div className="hidden sm:block">
+          <AchievementList className="mt-8" />
+        </div>
 
-          <div className="grid gap-4 sm:grid-cols-2">
-            {achievements.slice(3, 5).map((achievement, index) => {
-              const Icon = ACHIEVEMENT_ICONS[(index + 3) % ACHIEVEMENT_ICONS.length];
-              return (
-                <div
-                  key={achievement}
-                  className="section-card tint-slate flex items-center gap-4 p-4 sm:p-5"
-                >
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white shadow-sm">
-                    <Icon className="size-4 text-accent-blue" />
-                  </div>
-                  <p className="text-sm leading-relaxed text-foreground sm:text-base">
-                    {achievement}
-                  </p>
-                </div>
-              );
-            })}
-          </div>
+        {/* Mobile achievements dropdown */}
+        <div className="mt-8 sm:hidden">
+          <button
+            type="button"
+            onClick={() => setAchievementsOpen((v) => !v)}
+            className="section-card tint-slate flex w-full items-center justify-between p-4 text-left"
+            aria-expanded={achievementsOpen}
+          >
+            <span className="flex items-center gap-3">
+              <Trophy className="size-5 text-accent-blue" />
+              <span className="font-semibold text-foreground">Achievements</span>
+              <span className="rounded-full bg-accent-blue/10 px-2 py-0.5 text-xs font-medium text-accent-blue">
+                {achievements.length}
+              </span>
+            </span>
+            <ChevronDown
+              className={cn(
+                "size-5 shrink-0 text-muted-foreground transition-transform duration-300",
+                achievementsOpen && "rotate-180"
+              )}
+            />
+          </button>
 
-          <div className="grid gap-4 sm:grid-cols-2">
-            {achievements.slice(5, 7).map((achievement, index) => {
-              const Icon = ACHIEVEMENT_ICONS[(index + 5) % ACHIEVEMENT_ICONS.length];
-              return (
-                <div
-                  key={achievement}
-                  className="section-card tint-slate flex items-center gap-4 p-4 sm:p-5"
-                >
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white shadow-sm">
-                    <Icon className="size-4 text-accent-blue" />
-                  </div>
-                  <p className="text-sm leading-relaxed text-foreground sm:text-base">
-                    {achievement}
-                  </p>
-                </div>
-              );
-            })}
+          <div
+            className={cn(
+              "grid transition-all duration-300 ease-in-out",
+              achievementsOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+            )}
+          >
+            <div className="overflow-hidden pt-4">
+              <AchievementList />
+            </div>
           </div>
         </div>
       </div>
