@@ -30,7 +30,7 @@ export function Experience() {
                 onClick={() => setOpen(isOpen ? null : job.id)}
                 aria-expanded={isOpen}
                 aria-controls={panelId}
-                className="group flex min-h-11 w-full flex-wrap items-baseline gap-x-8 gap-y-1.5 py-[26px] text-left"
+                className="group flex min-h-11 w-full flex-wrap items-baseline gap-x-8 gap-y-1.5 py-[26px] text-left md:grid md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_190px_24px] md:gap-x-8"
               >
                 <span className="flex-[1_1_340px] font-display text-[26px] font-semibold tracking-[-0.02em] text-ink transition-transform duration-500 group-hover:translate-x-1.5">
                   {job.company}
@@ -39,7 +39,7 @@ export function Experience() {
                 <span className="flex-[0_0_190px] font-mono text-[13px] uppercase text-dim">{job.period}</span>
                 <span
                   aria-hidden="true"
-                  className="relative size-6 shrink-0 self-center"
+                  className="relative ml-auto size-6 shrink-0 self-center md:ml-0"
                 >
                   <span className="absolute left-0 top-1/2 h-[1.5px] w-6 -translate-y-1/2 bg-ink" />
                   <span
@@ -56,11 +56,11 @@ export function Experience() {
                 }`}
               >
                 <div className="overflow-hidden">
-                  <div className="flex flex-wrap gap-x-8 gap-y-4 pb-8">
-                    <span className="flex-[1_1_340px] font-mono text-[13px] uppercase text-dim">
+                  <div className="flex flex-wrap gap-x-8 gap-y-4 pb-8 md:grid md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_190px_24px] md:gap-x-8">
+                    <span className="flex-[1_1_340px] font-mono text-[13px] uppercase text-dim md:col-start-1">
                       {experienceModes[job.id]}
                     </span>
-                    <ul className="flex-[2_1_480px] list-disc pl-[18px] text-[17px] leading-[1.6] text-body">
+                    <ul className="flex-[2_1_480px] list-disc pl-[18px] text-[17px] leading-[1.6] text-body md:col-span-3 md:col-start-2 md:-ml-[18px]">
                       {job.highlights.map((h) => (
                         <li key={h} className="mb-1.5">
                           {h}
