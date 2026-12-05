@@ -225,36 +225,35 @@ export function ProjectDetail({ project }: { project: Project }) {
           <span className="label-mono text-dim">04 — Solution</span>
         </div>
 
-        {project.solutions.map((sol, i) => {
+        {project.solutions.slice(0, decisionImages.length).map((sol, i) => {
           const img = decisionImages[i];
           const title = extra.decisionTitles?.[i];
           const flip = i % 2 === 1;
           return (
             <article
               key={sol}
-              className={`rule flex gap-x-14 gap-y-8 pb-12 pt-10 ${img ? "items-center" : ""} ${
-                flip ? "flex-wrap-reverse" : "flex-wrap"
-              }`}
+              className={`rule flex items-center gap-x-14 gap-y-8 pb-12 pt-10 ${flip ? "flex-wrap-reverse" : "flex-wrap"}`}
             >
-              {img && flip && <DecisionImage src={img} alt={title ?? sol} onOpen={() => setLightbox(i + 1)} />}
-              <div className="min-w-0 flex-[1_1_360px]" data-reveal>
-                <span className="label-mono text-dim">Decision {pad(i + 1)}</span>
-                {title ? (
-                  <>
-                    <h3 className="mt-3.5 font-display text-[34px] font-semibold leading-[1.1] tracking-[-0.025em] text-ink">
-                      {title}
-                    </h3>
-                    <p className="mt-4 text-[17px] leading-[1.6] text-body">{sol}</p>
-                  </>
-                ) : (
-                  <p className="mt-3.5 font-display text-[28px] font-medium leading-[1.25] tracking-[-0.02em] text-ink">{sol}</p>
-                )}
-              </div>
-              {img && !flip && <DecisionImage src={img} alt={title ?? sol} onOpen={() => setLightbox(i + 1)} />}
-              {!img && <div className="hidden flex-[1.4_1_520px] lg:block" />}
+              {flip && <DecisionImage src={img} alt={title ?? sol} onOpen={() => setLightbox(i + 1)} />}
+              <DecisionText index={i} title={title} text={sol} />
+              {!flip && <DecisionImage src={img} alt={title ?? sol} onOpen={() => setLightbox(i + 1)} />}
             </article>
           );
         })}
+
+        {/* Decisions without their own image sit side by side. */}
+        {project.solutions.length > decisionImages.length && (
+          <div data-reveal-group className="grid grid-cols-1 gap-x-14 md:grid-cols-2">
+            {project.solutions.slice(decisionImages.length).map((sol, j) => {
+              const i = decisionImages.length + j;
+              return (
+                <article key={sol} className="rule pb-12 pt-10" data-reveal>
+                  <DecisionText index={i} title={extra.decisionTitles?.[i]} text={sol} plain />
+                </article>
+              );
+            })}
+          </div>
+        )}
         <div className="rule" />
       </section>
 
@@ -325,6 +324,24 @@ export function ProjectDetail({ project }: { project: Project }) {
         onClose={() => setLightbox(null)}
       />
     </>
+  );
+}
+
+function DecisionText({ index, title, text, plain }: { index: number; title?: string; text: string; plain?: boolean }) {
+  return (
+    <div className="min-w-0 flex-[1_1_360px]" {...(plain ? {} : { "data-reveal": "" })}>
+      <span className="label-mono text-dim">Decision {pad(index + 1)}</span>
+      {title ? (
+        <>
+          <h3 className="mt-3.5 font-display text-[34px] font-semibold leading-[1.1] tracking-[-0.025em] text-ink">{title}</h3>
+          <p className="mt-4 max-w-[560px] text-[17px] leading-[1.6] text-body">{text}</p>
+        </>
+      ) : (
+        <p className="mt-3.5 max-w-[560px] font-display text-[28px] font-medium leading-[1.25] tracking-[-0.02em] text-ink">
+          {text}
+        </p>
+      )}
+    </div>
   );
 }
 
