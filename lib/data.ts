@@ -857,7 +857,7 @@ export const stats = [
   { value: 80, prefix: "+", suffix: "%", label: "sign-ups after redesigning a prop trading firm's landing page" },
   { value: 3, prefix: "7→", suffix: " days", label: "design-to-launch time, by building designs directly in WordPress" },
   { value: 25, prefix: "", suffix: "+", label: "components in a design system reused across 10+ client sites" },
-  { value: 30, prefix: "+", suffix: "%", label: "voter participation on SIPUMA, a university election app" },
+  { value: 30, prefix: "+", suffix: "%", label: "voter participation on SIPUMA, a\u00A0university election app" },
 ];
 
 export const services = [
