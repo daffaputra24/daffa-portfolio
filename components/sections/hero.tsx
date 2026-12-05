@@ -1,41 +1,75 @@
-"use client";
-
-import Link from "next/link";
-import { motion } from "framer-motion";
-import { personal } from "@/lib/data";
+import { clients } from "@/lib/data";
+import { Btn } from "@/components/site/ui";
 
 export function Hero() {
   return (
-    <section className="relative pt-32 pb-12 sm:pt-40 sm:pb-16">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-          className="section-card tint-blue flex flex-col items-center overflow-hidden text-center"
-        >
-          <span className="inline-flex items-center gap-2 rounded-full bg-white/80 px-4 py-1.5 text-sm font-medium text-foreground shadow-sm">
-            Hi I&apos;m Daffa <span className="text-base">👋</span>
+    <section id="top" data-hero className="relative overflow-hidden bg-cream">
+      <video
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-50"
+        src="/assets/video/hero-loop.mp4"
+        poster="/assets/video/hero-poster.webp"
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="auto"
+        aria-hidden="true"
+      />
+
+      <div className="wrap relative pb-8 pt-[156px] md:pt-[196px]">
+        <div data-hero-fade className="mb-10 flex items-center gap-2.5 label-mono text-ink">
+          <span className="relative flex size-2">
+            <span className="absolute inline-flex size-full animate-ping rounded-full bg-[#2F8F4E] opacity-60 motion-reduce:animate-none" />
+            <span className="relative inline-flex size-2 rounded-full bg-[#2F8F4E]" />
           </span>
+          Open to work · Remote &amp; relocation
+        </div>
 
-          <h1 className="mt-8 max-w-4xl text-3xl font-bold tracking-tight text-foreground sm:text-5xl lg:text-6xl">
-            I design dashboards, apps, and landing pages that convert.
-          </h1>
+        <p
+          data-split-hero
+          className="max-w-[980px] font-display text-[clamp(28px,3.4vw,46px)] font-medium leading-[1.14] tracking-[-0.02em] text-ink"
+        >
+          Interfaces that convert.
+          <br />
+          For fintech, SaaS and enterprise teams who need design to move numbers.
+        </p>
+        <p
+          data-split-hero
+          className="mt-9 max-w-[980px] font-display text-[clamp(28px,3.4vw,46px)] font-medium leading-[1.14] tracking-[-0.02em] text-ink"
+        >
+          I design landing pages, dashboards and mobile apps, and take them from Figma to a live build.
+        </p>
 
-          <p className="mt-6 max-w-2xl text-base sm:text-lg leading-relaxed text-muted-foreground">
-            UI/UX Designer with 5+ years of experience crafting high-converting
-            interfaces for fintech, SaaS, education, and consumer brands.
-          </p>
+        <div data-hero-fade className="mt-14 flex flex-wrap gap-3">
+          <Btn href="/#work" icon="down">
+            See my work
+          </Btn>
+          <Btn href="https://bit.ly/PortfolioCVDaffa" variant="outline" icon="none">
+            Download CV
+          </Btn>
+        </div>
 
-          <div className="mt-10 -mx-8 flex w-[calc(100%+4rem)] flex-wrap items-center justify-center gap-3 px-4 sm:mx-0 sm:w-full sm:px-0">
-            <Link href="#work" className="btn-pill">
-              My work
-            </Link>
-            <Link href="#about" className="btn-pill-outline">
-              About me
-            </Link>
-          </div>
-        </motion.div>
+        <div data-hero-fade className="rule mt-20 flex flex-wrap justify-between gap-4 pt-3.5 label-mono text-dim md:mt-[120px]">
+          <span>UI/UX &amp; Product Designer based in Indonesia</span>
+          <span>4+ years · SaaS · Fintech · Design systems</span>
+        </div>
+        <h1
+          data-wordmark
+          className="mt-1 whitespace-nowrap font-display text-[clamp(48px,16.6vw,244px)] font-extrabold leading-[0.9] tracking-[-0.045em] text-ink"
+        >
+          daffa putra
+        </h1>
+      </div>
+
+      <div className="wrap relative pb-24 pt-10">
+        <div className="rule flex flex-wrap items-baseline gap-x-10 gap-y-3.5 pt-[18px]" data-reveal>
+          <span className="min-w-[120px] label-mono text-dim">Worked with</span>
+          <ul className="flex flex-1 flex-wrap gap-x-9 gap-y-2.5 font-display text-[22px] font-semibold text-ink">
+            {clients.map((c) => (
+              <li key={c}>{c}</li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );
