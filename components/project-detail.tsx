@@ -18,6 +18,15 @@ const ordered = [
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
+/**
+ * Keeps the big title on one line: as large as 176px / 12vw, but shrinks for long names
+ * so the whole title fits the content width (about 0.6em per character in this face).
+ */
+function titleSize(title: string) {
+  const n = Math.max(title.length, 4);
+  return `min(176px, 12vw, calc((min(100vw, 1360px) - 80px) / ${(n * 0.6).toFixed(2)}))`;
+}
+
 function splitRole(role: string) {
   const [title, team] = role.split(" — ");
   return { title: title?.trim() ?? role, team: team?.trim() };
@@ -59,7 +68,8 @@ export function ProjectDetail({ project }: { project: Project }) {
         </div>
         <h1
           data-wordmark
-          className="mt-2.5 font-display text-[clamp(56px,12vw,176px)] font-extrabold leading-[0.92] tracking-[-0.05em] text-ink"
+          className="mt-2.5 whitespace-nowrap font-display font-extrabold leading-[0.92] tracking-[-0.035em] text-ink"
+          style={{ fontSize: titleSize(project.title) }}
         >
           {project.title}
         </h1>

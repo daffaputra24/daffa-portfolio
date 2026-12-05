@@ -361,6 +361,11 @@ html.lenis body {
   margin-bottom: -0.08em;
 }
 
+.wordmark-line {
+  padding: 0.06em 0.04em 0.24em;
+  margin: -0.06em -0.04em -0.24em;
+}
+
 /* Hide JS-animated elements until GSAP sets them up (avoids a flash) */
 .js-motion [data-reveal],
 .js-motion [data-split],

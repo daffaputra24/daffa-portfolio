@@ -67,7 +67,7 @@ export function Footer() {
       <div
         data-wordmark
         aria-hidden="true"
-        className="mt-2 whitespace-nowrap font-display text-[clamp(72px,17.4vw,252px)] font-extrabold leading-[0.9] tracking-[-0.055em] text-ink"
+        className="mt-2 whitespace-nowrap font-display text-[clamp(48px,16.6vw,244px)] font-extrabold leading-[0.9] tracking-[-0.045em] text-ink"
       >
         daffa putra
       </div>

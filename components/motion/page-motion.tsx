@@ -80,7 +80,13 @@ export function PageMotion() {
 
         // ---------- giant wordmark ----------
         gsap.utils.toArray<HTMLElement>("[data-wordmark]").forEach((el) => {
-          const split = SplitText.create(el, { type: "chars", mask: "chars" });
+          // Split into words too, so a word never breaks across lines, and mask by line
+          // (with extra room) so descenders like "y" and "p" and tight letter pairs are never clipped.
+          const split = SplitText.create(el, {
+            type: "lines,words,chars",
+            mask: "lines",
+            linesClass: "split-line wordmark-line",
+          });
           splits.push(split);
           gsap.set(el, { autoAlpha: 1 });
           const anim = { yPercent: 105, duration: 1.4, ease: EASE, stagger: 0.04 };
