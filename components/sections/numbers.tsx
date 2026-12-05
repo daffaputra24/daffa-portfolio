@@ -18,7 +18,7 @@ export function Numbers() {
         <div data-reveal-group className="mt-20 grid grid-cols-1 gap-x-6 sm:grid-cols-2 lg:mt-[110px] lg:grid-cols-4">
           {stats.map((s) => (
             <div key={s.label} data-reveal className="rule-dark pb-2 pr-6 pt-6">
-              <div className="font-display text-[64px] font-bold leading-none tracking-[-0.04em]">
+              <div className="whitespace-nowrap font-display text-[clamp(44px,3.9vw,60px)] font-bold leading-none tracking-[-0.04em]">
                 {s.prefix}
                 <span data-count={s.value}>{s.value}</span>
                 {s.suffix}
