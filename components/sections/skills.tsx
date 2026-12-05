@@ -1,63 +1,48 @@
-"use client";
-
-import { tools } from "@/lib/data";
-import { ScrollReveal } from "@/components/scroll-reveal";
-import { cn } from "@/lib/utils";
-import { PenTool, Palette, Code2, UsersRound } from "lucide-react";
-
-const groups = [
-  { key: "design" as const, title: "Design & Prototyping", icon: PenTool },
-  { key: "systems" as const, title: "Design Systems", icon: Palette },
-  { key: "web" as const, title: "Web & CMS", icon: Code2 },
-  { key: "collaboration" as const, title: "Collaboration & Handoff", icon: UsersRound },
-] as const;
-
-const tints = ["tint-blue", "tint-slate", "tint-indigo", "tint-mint"] as const;
+import { achievements, education, skillGroups } from "@/lib/data";
+import { Chip } from "@/components/site/ui";
 
 export function Skills() {
   return (
-    <section id="skills" className="relative py-16 sm:py-20">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <ScrollReveal className="max-w-2xl">
-          <span className="text-sm font-semibold uppercase tracking-widest text-accent-blue">
-            Tools & Skills
-          </span>
-          <h2 className="mt-4 text-3xl font-bold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
-            The toolkit behind the work.
+    <section id="skills" className="wrap pb-[130px]">
+      <div className="flex flex-wrap gap-x-16 gap-y-14">
+        <div className="min-w-0 flex-[3_1_560px]">
+          <h2 data-split className="mb-7 font-display text-[32px] font-semibold tracking-[-0.02em] text-ink">
+            Tools &amp; skills
           </h2>
-          <p className="mt-4 text-base sm:text-lg text-muted-foreground">
-            Design craft, system thinking, and delivery workflow—combined to ship at scale.
-          </p>
-        </ScrollReveal>
-
-        <div className="mt-10 grid gap-4 sm:grid-cols-2">
-          {groups.map((group, index) => {
-            const items = tools[group.key];
-            const Icon = group.icon;
-            const tint = tints[index % tints.length];
-            return (
-              <ScrollReveal key={group.key} delay={0.1 + index * 0.05}>
-                <div className={cn("section-card h-full p-5 sm:p-6", tint)}>
-                  <div className="flex items-center gap-3">
-                    <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-foreground text-background">
-                      <Icon className="size-4" />
-                    </div>
-                    <h3 className="text-lg font-bold text-foreground">{group.title}</h3>
-                  </div>
-                  <div className="mt-4 flex flex-wrap gap-2">
-                    {items.map((item) => (
-                      <span
-                        key={item}
-                        className="rounded-full bg-white px-3 py-1.5 text-sm font-medium text-foreground shadow-sm"
-                      >
-                        {item}
-                      </span>
-                    ))}
-                  </div>
+          <div data-reveal-group className="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-x-8 gap-y-7">
+            {skillGroups.map((g) => (
+              <div key={g.group} data-reveal className="rule pt-3.5">
+                <div className="mb-3.5 label-mono text-dim">{g.group}</div>
+                <div className="flex flex-wrap gap-2">
+                  {g.items.map((i) => (
+                    <Chip key={i}>{i}</Chip>
+                  ))}
                 </div>
-              </ScrollReveal>
-            );
-          })}
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div id="education" className="min-w-0 flex-[2_1_380px]">
+          <h2 data-split className="mb-7 font-display text-[32px] font-semibold tracking-[-0.02em] text-ink">
+            Education
+          </h2>
+          <div className="rule pt-3.5" data-reveal>
+            <div className="label-mono text-dim">
+              {education.period.replace("–", " – ")} · GPA {education.gpa}
+            </div>
+            <div className="mt-2.5 font-display text-[22px] font-semibold text-ink">{education.degree}</div>
+            <div className="mt-1 text-[17px] text-body">{education.school}</div>
+          </div>
+          <div className="mt-9 label-mono text-dim">Certifications &amp; achievements</div>
+          <ul className="mt-2.5" data-reveal-group>
+            {achievements.map((a) => (
+              <li key={a.title} data-reveal className="rule flex justify-between gap-4 py-3.5 text-base leading-[1.45] text-body">
+                <span>{a.title}</span>
+                <span className="whitespace-nowrap font-mono text-[13px] text-dim">{a.year}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

@@ -10,11 +10,13 @@ export const personal = {
   portfolio: "https://bit.ly/PortfolioCVDaffa",
   behance: "https://behance.net/mdaffaputrawibowo",
   photo: "/assets/photo-daffa.png",
+  whatsapp: "https://wa.me/6282290236383",
+  phoneDisplay: "+62 822-9023-6383",
 };
 
 export const profile = {
   headline:
-    "UI/UX Designer with 5+ years of experience designing landing pages, dashboard websites, mobile applications and digital products for fintech, prop trading, SaaS, education, and consumer brands.",
+    "UI/UX Designer with 4+ years of experience designing landing pages, dashboards and mobile apps for fintech, prop trading, SaaS, education and consumer brands.",
   body: "Strong expertise in conversion-oriented UI, design systems, and business-driven design decisions. I translate complex briefs into clean, scalable interfaces that help teams ship faster and convert better.",
 };
 
@@ -22,7 +24,7 @@ export const capabilities = [
   "UI Design (Web & Mobile)",
   "Landing Page Optimization",
   "Design Systems",
-  "Translating Complex Brief Into Complex Dashboard",
+  "Translating Complex Briefs Into Clean Dashboards",
   "UX Research",
   "WordPress UI Implementation",
   "Stakeholder Collaboration",
@@ -65,7 +67,7 @@ export const tools = {
     "UI Components",
     "Style Guides",
   ],
-  web: ["WordPress (UI implementation)", "Basic HTML/CSS awareness"],
+  web: ["WordPress (UI implementation)", "HTML/CSS (basic)", "Figma MCP"],
   collaboration: ["Design-to-dev workflow", "Stakeholder review", "Asset handoff"],
 };
 
@@ -73,16 +75,15 @@ export const experiences = [
   {
     id: "finpr",
     role: "UI/UX Designer",
-    company: "FinPR (now WebDevStudio by IBMC)",
+    company: "FinPR (now WebDevStudio)",
     category: "Fintech / Prop Trading",
     location: "Remote",
-    period: "Oct 2025 – Jun 2026",
+    period: "Oct 2025 – Aug 2026",
     logo: "/assets/logos/ibmc-logo.webp",
     highlights: [
-      "Designed high-converting landing pages for fintech and proprietary trading firms, focusing on user trust, clarity, and conversion optimization.",
-      "Created and maintained scalable design systems including typography, color systems, UI components, and layout standards.",
-      "Implemented UI designs using WordPress, ensuring alignment between design, content structure, and business requirements.",
-      "Collaborated with marketing and stakeholders to translate business objectives into effective UI solutions.",
+      "Designed 10+ landing pages for fintech and proprietary trading firms, built around trust signals, pricing clarity and a short sign-up path.",
+      "Built and maintained a design system (25+ components, color and type tokens, layout grid) reused across 10+ client sites.",
+      "Implemented designs directly in WordPress, shortening design-to-launch time from 7 to 3 days.",
     ],
   },
   {
@@ -108,7 +109,7 @@ export const experiences = [
     period: "May 2024 – Aug 2025",
     logo: "/assets/logos/vertis-logo.webp",
     highlights: [
-      "Delivered UI/UX solutions for enterprise-level clients including Marina Bay Sands, NTUC MyFirstSkool, and Great Eastern Life Singapore.",
+      "Delivered UI/UX for Marina Bay Sands, NTUC My First Skool and Great Eastern Life Singapore, including landing pages, booking flow, parent portal and dashboard.",
       "Conducted design research and transformed complex requirements into intuitive, user-friendly interfaces.",
       "Led end-to-end UI process: research, wireframing, high-fidelity UI design, and design system implementation.",
       "Worked closely with developers and stakeholders to ensure design feasibility, scalability, and brand compliance.",
@@ -167,7 +168,6 @@ export const experiences = [
     highlights: [
       "Developed visually engaging content by researching color compositions, layouts, and compelling CTAs.",
       "Designed and executed social media strategy across 2 Instagram accounts.",
-      "Grew followers from 500 to 900 within one month through design-led content.",
     ],
   },
 ];
@@ -826,20 +826,151 @@ export const education = {
 };
 
 export const achievements = [
-  "Certified Content Creator — Badan Nasional Sertifikasi Profesi (BNSP), 2025",
-  "Speaker, UI/UX Training for Computer Science Department, Universitas Lampung, 2024",
-  "Head Assistant Lecturer (Web Development, Networking, Data Structures), 2022–2023",
-  "UX Writing Introduction — MySkill, 2024",
-  "Digital Skill Fair 26 — Dibimbing.id, 2024",
-  "Google UX Design Specialization, 2024",
-  "Finalist — Gemastik 2021 Programming Competition",
+  { title: "Google UX Design Specialization", year: "2024" },
+  { title: "Speaker, UI/UX Training, Computer Science, Universitas Lampung", year: "2024" },
+  { title: "Head Assistant Lecturer: Web Dev, Networking, Data Structures", year: "2022–23" },
+  { title: "Finalist, Gemastik Programming Competition", year: "2021" },
 ];
 
 export const navLinks = [
-  { label: "Work", href: "#work" },
-  { label: "Experience", href: "#experience" },
-  { label: "Skills", href: "#skills" },
-  { label: "Education", href: "#education" },
-  { label: "About", href: "#about" },
+  { label: "Work", href: "/#work" },
+  { label: "Services", href: "/#services" },
+  { label: "Experience", href: "/#experience" },
+  { label: "About", href: "/#about" },
   { label: "Blog", href: "/blog" },
 ];
+
+/* ---------- Redesign 2026 ---------- */
+
+export const clients = [
+  "Marina Bay Sands",
+  "Great Eastern Life",
+  "NTUC My First Skool",
+  "Far East Orchard",
+  "FundYourFX",
+  "FunderBlu",
+  "Priority Hire",
+  "Maison Levoir",
+];
+
+export const stats = [
+  { value: 80, prefix: "+", suffix: "%", label: "sign-ups after redesigning a prop trading firm's landing page" },
+  { value: 3, prefix: "7→", suffix: " days", label: "design-to-launch time, by building designs directly in WordPress" },
+  { value: 25, prefix: "", suffix: "+", label: "components in a design system reused across 10+ client sites" },
+  { value: 30, prefix: "+", suffix: "%", label: "voter participation on SIPUMA, a university election app" },
+];
+
+export const services = [
+  "Landing Pages",
+  "Dashboards & SaaS UI",
+  "Mobile Apps",
+  "Design Systems",
+  "UX Research",
+  "WordPress Builds",
+];
+
+export const skillGroups = [
+  {
+    group: "Design & Prototyping",
+    items: ["Figma", "FigJam", "Illustrator", "Photoshop", "Miro", "Whimsical", "Wireframing", "User Flows", "High-fidelity UI"],
+  },
+  { group: "UX", items: ["UX Research", "Usability Testing", "Dashboard Design", "Landing Page Optimization"] },
+  { group: "Design Systems", items: ["Components", "Color & Type Tokens", "Figma Documentation", "Style Guides"] },
+  { group: "Build & Handoff", items: ["WordPress", "HTML/CSS (basic)", "Figma MCP", "Design-to-dev Handoff"] },
+];
+
+export const experienceModes: Record<string, string> = {
+  finpr: "Fintech / Prop Trading · Remote",
+  nusacrew: "Agency · Remote",
+  vertis: "Agency, Singapore · Remote",
+  winosa: "IT Consulting / SaaS · Hybrid",
+  coolva: "SaaS / Mobile Apps · On-site",
+  elscoffee: "F&B / Consumer Brand · On-site",
+  nasibakar: "F&B / Consumer Brand · On-site",
+};
+
+/** Order of the experience list on the homepage (most relevant first). */
+export const experienceOrder = ["finpr", "nusacrew", "vertis", "winosa", "coolva", "elscoffee", "nasibakar"];
+
+export const featuredWork = [
+  {
+    slug: "fundyourfx",
+    meta: "Fintech / Prop Trading · FinPR · 2025–2026",
+    desc: "High-converting landing page for a proprietary trading firm, built around trust signals, trading conditions and a short sign-up path, then implemented in WordPress.",
+    tags: ["Landing Page", "Conversion", "WordPress"],
+  },
+  {
+    slug: "funderblu",
+    meta: "Fintech / Prop Trading · FinPR · 2025–2026",
+    desc: "End-to-end design from UX research and wireframes to UI, prototyping and developer handoff, with a design system and animated 3D hero assets.",
+    tags: ["Landing Page", "Design System", "3D Hero"],
+  },
+  {
+    slug: "priority-hire",
+    meta: "Healthcare Platform, Australia · NusaCrew · 2025–2026",
+    desc: "UX research and co-designed web dashboard and mobile app for a platform matching elderly and disabled clients with qualified healthcare workers.",
+    tags: ["Dashboard", "Mobile App", "UX Research"],
+  },
+  {
+    slug: "marina-bay-sands",
+    meta: "Hospitality, Singapore · Vertis Digital · 2024–2025",
+    desc: "User research, designs tailored to guest needs and usability testing for the Marina Bay Sands website.",
+    tags: ["Enterprise", "Usability Testing", "Web"],
+  },
+  {
+    slug: "great-eastern",
+    meta: "Insurance, Singapore · Vertis Digital · 2024–2025",
+    desc: "Redesigned key pages and built a cohesive working prototype aligned with the brand, in close collaboration with cross-functional teams.",
+    tags: ["Enterprise", "Prototype", "Web"],
+  },
+  {
+    slug: "aventa-realty",
+    meta: "Real Estate, Dubai · NusaCrew · 2025–2026",
+    desc: "Conversion-focused landing page for a Dubai property company, built for property discovery and purchase inquiries with a premium brand feel.",
+    tags: ["Landing Page", "Lead Generation"],
+  },
+];
+
+export const moreWorkDesc: Record<string, string> = {
+  "maison-levoir": "Premium fashion e-commerce from research and wireframes to high-fidelity UI and Shopify handoff.",
+  "ocean-prosperity": "Research, information architecture, prototyping and full design documentation for handoff.",
+  myfirstskool: "A modern, colorful redesign for parents and children with intuitive navigation.",
+  "far-east-orchard": "Full website revamp, with design direction shaped by stakeholder feedback.",
+  littleskool: "Engaging website with custom illustrations for consistent brand storytelling.",
+  sipuma: "Student election app at UIN SMH Banten; accessible voting raised participation by 30%.",
+  trackthisjob: "Mobile-first job application tracker with notes, status monitoring and filters.",
+  omaga: "Motorcycle taxi app for students: booking, driver matching and trip status.",
+  "tempat-belajar": "Educational LinkedIn content for professionals building new skills.",
+  "els-coffee": "Instagram content mixing promotion, education and entertainment for coffee lovers.",
+};
+
+type CaseStudyExtra = {
+  headline?: string;
+  challengeLead?: string;
+  goals?: string[];
+  metrics?: { value: string; label: string }[];
+  decisionTitles?: string[];
+  scope?: string;
+};
+
+/** Optional richer copy for case studies. Projects without an entry fall back to their base data. */
+export const caseStudyExtras: Record<string, CaseStudyExtra> = {
+  fundyourfx: {
+    headline:
+      "A landing page that earns a sceptical trader's trust in seconds, then gets out of the way of the sign-up.",
+    challengeLead:
+      "Prop trading is a market built on doubt. Traders have seen firms vanish with their challenge fees, so a landing page has to prove it is safe before it can sell anything.",
+    goals: [
+      "Make trust visible above the fold",
+      "Explain conditions and payouts without jargon",
+      "Convert on mobile, where most ads land",
+    ],
+    metrics: [
+      { value: "+80%", label: "sign-up conversion lift after launch" },
+      { value: "7→3 days", label: "from approved design to live page, by building directly in WordPress" },
+      { value: "25+", label: "reusable sections and components, ready for future campaigns" },
+    ],
+    decisionTitles: ["Proof before the pitch", "Conditions you can scan", "Built for every screen", "Built as blocks, not a page"],
+    scope: "Research · UX · UI · WordPress",
+  },
+};

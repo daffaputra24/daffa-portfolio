@@ -14,10 +14,13 @@ interface LightboxProps {
 
 export function Lightbox({ images, initialIndex, isOpen, onClose }: LightboxProps) {
   const [index, setIndex] = React.useState(initialIndex);
-
-  React.useEffect(() => {
+  // Reset to the clicked image each time the lightbox opens (state adjusted during render).
+  const openKey = isOpen ? initialIndex : -1;
+  const [prevOpenKey, setPrevOpenKey] = React.useState(openKey);
+  if (openKey !== prevOpenKey) {
+    setPrevOpenKey(openKey);
     if (isOpen) setIndex(initialIndex);
-  }, [isOpen, initialIndex]);
+  }
 
   React.useEffect(() => {
     if (!isOpen) return;
@@ -27,9 +30,11 @@ export function Lightbox({ images, initialIndex, isOpen, onClose }: LightboxProp
       if (e.key === "ArrowRight") setIndex((i) => (i < images.length - 1 ? i + 1 : 0));
     };
     document.body.style.overflow = "hidden";
+    window.__lenis?.stop();
     window.addEventListener("keydown", onKeyDown);
     return () => {
       document.body.style.overflow = "";
+      window.__lenis?.start();
       window.removeEventListener("keydown", onKeyDown);
     };
   }, [isOpen, images.length, onClose]);
@@ -45,7 +50,8 @@ export function Lightbox({ images, initialIndex, isOpen, onClose }: LightboxProp
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 p-4"
+          data-lenis-prevent
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-ink/95 p-4"
           onClick={onClose}
         >
           <button
@@ -90,7 +96,7 @@ export function Lightbox({ images, initialIndex, isOpen, onClose }: LightboxProp
               alt={`Project image ${index + 1}`}
               width={1600}
               height={1000}
-              className="max-h-[85vh] w-full rounded-2xl object-contain"
+              className="max-h-[85vh] w-full object-contain"
             />
           </motion.div>
 

@@ -1,6 +1,9 @@
 import { notFound } from "next/navigation";
 import { projects } from "@/lib/data";
 import { ProjectDetail } from "@/components/project-detail";
+import { Navbar } from "@/components/navbar";
+import { Footer } from "@/components/site/footer";
+import { PageMotion } from "@/components/motion/page-motion";
 
 export function generateStaticParams() {
   return projects.map((project) => ({ slug: project.slug }));
@@ -21,5 +24,14 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   const project = projects.find((p) => p.slug === slug);
   if (!project) return notFound();
 
-  return <ProjectDetail project={project} />;
+  return (
+    <>
+      <Navbar />
+      <main className="flex-1">
+        <ProjectDetail key={project.slug} project={project} />
+      </main>
+      <Footer />
+      <PageMotion key={project.slug} />
+    </>
+  );
 }
