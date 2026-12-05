@@ -549,18 +549,18 @@ export const projects = [
     year: "2024–2025",
     role: "UI/UX Designer — Vertis Digital",
     description:
-      "Led the revamp from start to finish, defining design directions aligned with brand identity and iterating based on stakeholder feedback.",
+      "Designed key pages for the website revamp as part of the Vertis Digital team, executing the agreed design direction and refining screens based on feedback.",
     overview:
-      "Far East Orchard is a property development brand in Singapore. The website revamp required defining design directions aligned with the brand identity and iterating based on stakeholder feedback to create a credible, premium digital presence.",
+      "Far East Orchard is a property development brand in Singapore. As a designer in the Vertis Digital team, I designed pages for the website revamp, following the design direction set by the team and revising screens based on stakeholder feedback to keep a credible, premium digital presence.",
     process: [
       "Brand and competitor research for property development websites.",
-      "Design direction exploration with moodboards and concept screens.",
-      "Stakeholder reviews and iterative refinement of the visual direction.",
+      "Applied the team's design direction and moodboards to concept screens.",
+      "Revised screens based on team and stakeholder feedback.",
       "Full-page UI design across key property and corporate sections.",
       "Prototype and handoff for development.",
     ],
     solutions: [
-      "Premium visual direction aligned with Far East Orchard's brand identity.",
+      "Page designs that follow Far East Orchard's premium brand direction.",
       "Property showcase layouts optimized for project launches.",
       "Clear navigation and information hierarchy for investors and homebuyers.",
       "Responsive design maintaining quality across devices.",
@@ -568,7 +568,7 @@ export const projects = [
     results: [
       "Stronger brand positioning through a refined digital presence.",
       "Improved project discoverability for prospective buyers.",
-      "Smoother design iterations via structured stakeholder feedback loops.",
+      "Quick turnaround on revisions from team and stakeholder feedback.",
     ],
     links: [
       { label: "Live Site", url: "https://www.fareastorchard.com.sg/" },
