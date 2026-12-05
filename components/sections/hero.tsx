@@ -3,7 +3,7 @@ import { Btn } from "@/components/site/ui";
 
 export function Hero() {
   return (
-    <section id="top" data-hero className="relative overflow-hidden bg-cream pt-[76px]">
+    <section id="top" data-hero className="relative overflow-hidden bg-cream">
       <video
         className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-50"
         src="/assets/video/hero-loop.mp4"
@@ -16,7 +16,7 @@ export function Hero() {
         aria-hidden="true"
       />
 
-      <div className="wrap relative pb-8 pt-20 md:pt-[120px]">
+      <div className="wrap relative pb-8 pt-[156px] md:pt-[196px]">
         <div data-hero-fade className="mb-10 flex items-center gap-2.5 label-mono text-ink">
           <span className="relative flex size-2">
             <span className="absolute inline-flex size-full animate-ping rounded-full bg-[#2F8F4E] opacity-60 motion-reduce:animate-none" />

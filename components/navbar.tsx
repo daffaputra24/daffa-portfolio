@@ -9,7 +9,19 @@ import { cn } from "@/lib/utils";
 
 export function Navbar() {
   const [open, setOpen] = React.useState(false);
+  const [scrolled, setScrolled] = React.useState(false);
   const menuRef = React.useRef<HTMLDivElement>(null);
+
+  // Transparent over the top of the page; gains its background once you start scrolling.
+  React.useEffect(() => {
+    const update = () => setScrolled(window.scrollY > 8);
+    const raf = requestAnimationFrame(update);
+    window.addEventListener("scroll", update, { passive: true });
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", update);
+    };
+  }, []);
 
   // Full-screen menu (mobile): lock scroll and stagger the links in.
   React.useEffect(() => {
@@ -36,7 +48,10 @@ export function Navbar() {
   return (
     <header
       data-nav
-      className="group/nav fixed inset-x-0 top-0 z-50 bg-cream/90 text-ink backdrop-blur-md transition-colors duration-500 [&.nav-on-dark]:bg-ink/85 [&.nav-on-dark]:text-cream"
+      className={cn(
+        "group/nav fixed inset-x-0 top-0 z-50 text-ink transition-[background-color,color,backdrop-filter] duration-500 [&.nav-on-dark]:bg-ink/85 [&.nav-on-dark]:text-cream [&.nav-on-dark]:backdrop-blur-md",
+        scrolled || open ? "bg-cream/90 backdrop-blur-md" : "bg-transparent"
+      )}
     >
       <div className="wrap flex h-[76px] items-center justify-between gap-6">
         <Link href="/" className="roll-host font-display text-[22px] font-semibold tracking-[-0.02em]" aria-label="Daffa Putra, home">
